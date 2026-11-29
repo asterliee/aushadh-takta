@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>औषधांचा तक्ता</title>
+<meta name="description" content="घरातल्या मोठ्या माणसांसाठी औषधांचा चित्रांसह तक्ता बनवा. छापा किंवा WhatsApp वर पाठवा.">
+<meta name="theme-color" content="#F4F7F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F171D" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #F4F7F6;
+  --surface: #FFFFFF;
+  --soft: #EAEFF1;
+  --ink: #16233F;
+  --muted: #5A677D;
+  --line: #E1E7EB;
+  --action: #17694D;
+  --on-action: #FFFFFF;
+  --action-soft: #DDEFE7;
+  --danger: #A8261E;
+  --tile: #EEF2F4;            /* behind pill pictures; stays light in both themes */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0F171D;
+    --surface: #1A252E;
+    --soft: #253340;
+    --ink: #EAF0F6;
+    --muted: #A9B6C4;
+    --line: #2C3A46;
+    --action: #49B98F;
+    --on-action: #06231A;
+    --action-soft: #1E3A32;
+    --danger: #FF8A80;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Mukta", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.wrap {
+  max-width: 34rem; margin: 0 auto;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(7.5rem + env(safe-area-inset-bottom, 0px));
+}
+.top h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.3; }
+
+/* ---------- buttons, chips, inputs ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 56px; padding: .4rem 1.2rem;
+  border: 0; border-radius: 16px;
+  background: var(--action); color: var(--on-action);
+  font-weight: 700; font-size: 1.1rem; line-height: 1.25; text-align: center;
+}
+.btn-soft { background: var(--action-soft); color: var(--action); }
+.btn svg { flex: none; }
+.link {
+  background: none; border: 0; padding: .6rem .4rem; min-height: 44px;
+  color: var(--muted); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+.link-danger { color: var(--danger); text-decoration: none; font-weight: 700; }
+.icon-btn {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: var(--soft);
+}
+
+input[type="text"] {
+  width: 100%; min-height: 56px; padding: .5rem 1rem;
+  background: var(--soft); border: 2px solid transparent; border-radius: 14px;
+  font-size: 1.15rem;
+}
+input[type="text"]::placeholder { color: var(--muted); opacity: .85; }
+input[type="text"]:focus-visible { outline: none; border-color: var(--action); background: var(--surface); }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  min-height: 48px; padding: .3rem 1rem;
+  background: var(--soft); border: 0; border-radius: 999px;
+  font-weight: 600;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* ---------- empty state ---------- */
+.empty { text-align: center; padding: 2.5rem .5rem 1rem; }
+.empty-tiles { display: flex; justify-content: center; gap: .6rem; margin-bottom: 1.5rem; }
+.empty-tiles span {
+  width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--c);
+}
+.empty h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.3; }
+.empty p { color: var(--muted); margin: .5rem auto 1.5rem; max-width: 24rem; font-size: 1.1rem; }
+.empty .btn { width: 100%; max-width: 22rem; }
+.empty .link { display: block; margin: .4rem auto 0; }
+
+/* ---------- chart ---------- */
+.print-title { display: none; }
+.who { margin: 1rem 0 .25rem; }
+.who input {
+  background: transparent; padding: .1rem 0; min-height: 48px; border-radius: 0;
+  border: 0; border-bottom: 2px solid transparent;
+  font-size: 1.7rem; font-weight: 800; line-height: 1.3;
+}
+.who input::placeholder { font-weight: 600; font-size: 1.25rem; }
+.who input:hover { border-bottom-color: var(--line); }
+.who input:focus-visible { background: transparent; border-color: transparent; border-bottom-color: var(--action); }
+.who-date { font-size: .95rem; color: var(--muted); }
+
+.band { background: var(--surface); border-radius: 18px; overflow: hidden; margin-top: 1rem; }
+.band-head {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .5rem .6rem .5rem .9rem;
+  background: var(--c); color: var(--on);
+}
+.band-head svg { flex: none; }
+.band-head h3 { flex: 1; font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
+.speak {
+  display: inline-flex; align-items: center; gap: .3rem;
+  min-height: 44px; padding: .1rem .9rem .1rem .7rem;
+  background: rgba(255, 255, 255, .38); color: inherit;
+  border: 0; border-radius: 999px; font-weight: 700; font-size: 1rem;
+}
+.band.night .speak { background: rgba(255, 255, 255, .18); }
+.speak:focus-visible { outline-color: currentColor; }
+
+.band-rows { list-style: none; margin: 0; padding: 0; }
+.band-rows li + li { border-top: 1px solid var(--line); }
+.row {
+  display: flex; align-items: center; gap: .9rem; width: 100%;
+  padding: .8rem .9rem; background: none; border: 0; text-align: start;
+  break-inside: avoid;
+}
+.row:focus-visible { outline-offset: -3px; }
+.pic {
+  width: 68px; height: 68px; flex: none; border-radius: 16px; overflow: hidden;
+  background: var(--tile); display: grid; place-items: center;
+}
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic svg { width: 78%; height: 78%; }
+.txt { flex: 1; min-width: 0; }
+.m-name { font-size: 1.25rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.m-how { font-size: 1.05rem; }
+.m-note { font-size: 1rem; color: var(--muted); overflow-wrap: anywhere; }
+.row .edit { color: var(--muted); flex: none; display: grid; }
+
+.chart-foot { margin-top: 1rem; font-size: .95rem; color: var(--muted); }
+.under { margin-top: 1.5rem; text-align: center; }
+.privacy { font-size: .95rem; color: var(--muted); }
+
+/* ---------- bottom bar and snackbar ---------- */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px));
+}
+.bar-in { max-width: 32rem; margin: 0 auto; display: flex; gap: .6rem; }
+.bar-in .btn { flex: 1 1 0; padding-inline: .6rem; }
+.snack {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 20;
+  bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px));
+  width: max-content; max-width: calc(100% - 2rem);
+  background: var(--ink); color: var(--surface);
+  padding: .6rem 1rem; border-radius: 14px; font-weight: 600; text-align: center;
+}
+.snack:empty { display: none; }
+
+/* ---------- sheets ---------- */
+dialog {
+  border: 0; padding: 0; color: var(--ink); background: var(--surface);
+  width: 100%; max-width: 100%;
+}
+dialog::backdrop { background: rgba(10, 18, 30, .5); }
+#sheet { height: 100%; max-height: 100%; margin: 0; }
+#sheet[open] { display: flex; flex-direction: column; }
+@supports (height: 100dvh) { #sheet { height: 100dvh; max-height: 100dvh; } }
+@media (min-width: 640px) {
+  #sheet { width: 30rem; height: min(46rem, 92vh); margin: auto; border-radius: 24px; }
+}
+.sheet-head {
+  display: flex; align-items: center; gap: .6rem;
+  padding: calc(.7rem + env(safe-area-inset-top, 0px)) .8rem .4rem;
+}
+.sheet-head h2 { flex: 1; font-size: 1.15rem; font-weight: 700; color: var(--muted); }
+.dots { display: flex; gap: .35rem; padding: .3rem 1.2rem .2rem; }
+.dots i { height: 6px; flex: 1; border-radius: 3px; background: var(--soft); }
+.dots i.on { background: var(--action); }
+.sheet-body { flex: 1; overflow-y: auto; padding: .9rem 1.2rem 1rem; }
+.step h3 { font-size: 1.7rem; font-weight: 800; line-height: 1.3; margin-bottom: .2rem; }
+.step h3.second { margin-top: 1.6rem; font-size: 1.35rem; }
+.hint { color: var(--muted); margin-bottom: .9rem; }
+.step h3 + .chips, .step h3 + input, .step h3 + .look { margin-top: .8rem; }
+.label { display: block; font-weight: 700; margin: 1.4rem 0 .4rem; }
+.label small { font-weight: 400; color: var(--muted); font-size: .95rem; }
+
+.look { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.look .pic { width: 92px; height: 92px; border-radius: 22px; }
+.look-btns { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+.file-btn { position: relative; min-height: 48px; padding-inline: 1rem; }
+.file-btn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-btn:focus-within { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.shape {
+  display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  padding: .6rem .2rem .45rem; background: var(--soft); border: 2px solid transparent; border-radius: 16px;
+  font-weight: 600; font-size: 1rem; line-height: 1.3;
+}
+.shape .pic { width: 52px; height: 52px; border-radius: 14px; }
+.shape[aria-pressed="true"] { border-color: var(--action); background: var(--action-soft); }
+.swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 44px)); justify-content: space-between; gap: .4rem; margin-top: 1rem; padding: 6px; }
+.swatch {
+  width: 100%; aspect-ratio: 1; border-radius: 50%; padding: 0;
+  background: var(--sw); border: 1px solid rgba(22, 35, 63, .25);
+}
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--ink); }
+
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.time {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  min-height: 112px; padding: .8rem .9rem;
+  background: var(--soft); border: 0; border-radius: 20px;
+  font-weight: 800; font-size: 1.3rem; line-height: 1.3; text-align: start;
+}
+.time[aria-pressed="true"] { background: var(--c); color: var(--on); }
+
+.error { color: var(--danger); font-weight: 700; padding: 0 1.2rem; }
+.error:empty { display: none; }
+.sheet-foot {
+  display: flex; gap: .6rem;
+  padding: .7rem 1.2rem calc(.9rem + env(safe-area-inset-bottom, 0px));
+}
+.sheet-foot .btn { flex: 1 1 0; }
+.sheet-foot #step-back { flex: 0 0 auto; }
+
+#send { margin: auto auto 0; max-width: 34rem; border-radius: 24px 24px 0 0; padding: 1.1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 640px) { #send { margin: auto; border-radius: 24px; width: 26rem; } }
+#send h2 { font-size: 1.35rem; font-weight: 800; margin: 0 .2rem .8rem; }
+.opt {
+  display: flex; align-items: center; gap: .9rem; width: 100%;
+  min-height: 64px; padding: .5rem .9rem; margin-top: .5rem;
+  background: var(--soft); border: 0; border-radius: 16px;
+  font-weight: 700; font-size: 1.15rem; text-align: start;
+}
+.opt svg { flex: none; color: var(--action); }
+#send .link { display: block; margin: .6rem auto 0; }
+
+/* ---------- print: always light, always outlined ---------- */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :root {
+    --page: #fff; --surface: #fff; --soft: #EAEFF1; --ink: #16233F; --muted: #5A677D; --line: #C3CFDA;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 15pt; }
+  .top, .bar, .snack, .under, .speak, .edit, dialog, .empty { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .print-title { display: block; font-size: 2em; font-weight: 800; line-height: 1.25; }
+  .who { margin: 0; display: flex; align-items: baseline; gap: .35em; }
+  .who::before { content: "नाव:"; font-size: 1.3em; font-weight: 700; }
+  .who.is-empty { display: none; }
+  .who input { font-size: 1.3em; font-weight: 700; min-height: 0; padding: 0; }
+  .band { border: 1.5pt solid #16233F; }
+  .band-head { border-bottom: 1.5pt solid #16233F; break-after: avoid; }
+  .band-head h3 { font-size: 1.6em; }
+  .band-rows li + li { border-top: 1pt dashed #C3CFDA; }
+  .pic { width: 96px; height: 96px; background: none; }
+  .row { padding: .6rem .9rem; }
+  .m-name { font-size: 1.4em; }
+  .m-how { font-size: 1.2em; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>औषधांचा तक्ता</h1></header>
+
+  <section id="empty" class="empty" hidden>
+    <div class="empty-tiles" id="empty-tiles" aria-hidden="true"></div>
+    <h2>घरातल्या मोठ्या माणसांसाठी औषधांचा सोपा तक्ता</h2>
+    <p>औषधे जोडा. मग तक्ता छापून भिंतीवर लावा किंवा WhatsApp वर पाठवा.</p>
+    <button type="button" class="btn" id="first-add">पहिले औषध जोडा</button>
+    <button type="button" class="link" id="see-sample">नमुना पाहा</button>
+  </section>
+
+  <section id="chart-area" aria-label="तक्ता" hidden>
+    <p class="print-title">औषधांचा तक्ता</p>
+    <div class="who" id="who">
+      <input type="text" id="person" autocomplete="off" maxlength="40"
+             placeholder="तक्ता कोणासाठी? नाव लिहा" aria-label="तक्ता कोणासाठी आहे?">
+    </div>
+    <p class="who-date" id="who-date"></p>
+    <div id="chart"></div>
+    <p class="chart-foot" id="chart-foot"></p>
+    <div class="under">
+      <p class="privacy">ही माहिती फक्त तुमच्या फोनमध्येच राहते. ती कुठेही पाठवली जात नाही.</p>
+      <button type="button" class="link link-danger" id="do-clear">सगळे पुसा</button>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <button type="button" class="btn btn-soft" id="bar-add"></button>
+    <button type="button" class="btn" id="bar-send">छापा किंवा पाठवा</button>
+  </div>
+</div>
+<p class="snack" id="status" role="status"></p>
+
+<!-- Add or change a medicine, one question at a time -->
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <button type="button" class="icon-btn" id="sheet-close" aria-label="बंद करा"></button>
+    <h2 id="sheet-title">नवीन औषध</h2>
+    <button type="button" class="link link-danger" id="sheet-delete" hidden>काढून टाका</button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="sheet-body" id="sheet-body">
+    <section class="step" data-step="0">
+      <h3 id="q-name">कोणते औषध?</h3>
+      <input type="text" id="m-name" autocomplete="off" maxlength="60" placeholder="उदा. बीपीची गोळी" aria-labelledby="q-name">
+
+      <span class="label">ते कसे दिसते?</span>
+      <div class="look">
+        <span class="pic" id="look-pic"></span>
+        <div class="look-btns">
+          <label class="btn btn-soft file-btn">
+            <span id="photo-label">फोटो जोडा</span>
+            <input type="file" id="m-photo" accept="image/*">
+          </label>
+          <button type="button" class="link link-danger" id="photo-remove" hidden>फोटो काढून टाका</button>
+        </div>
+      </div>
+      <div id="shape-picker">
+        <div class="shapes" id="shapes"></div>
+        <div class="swatches" id="swatches" role="group" aria-label="रंग"></div>
+      </div>
+    </section>
+
+    <section class="step" data-step="1" hidden>
+      <h3>कधी घ्यायचे?</h3>
+      <p class="hint">एकापेक्षा जास्त वेळा निवडता येतील.</p>
+      <div class="times" id="times"></div>
+    </section>
+
+    <section class="step" data-step="2" hidden>
+      <h3 id="q-dose">किती घ्यायचे?</h3>
+      <div class="chips" id="doses"></div>
+      <input type="text" id="m-dose" autocomplete="off" maxlength="40" placeholder="किंवा इथे लिहा" aria-labelledby="q-dose" style="margin-top:.6rem">
+
+      <h3 class="second">जेवणाआधी की जेवणानंतर?</h3>
+      <div class="chips" id="meals"></div>
+
+      <label class="label" for="m-note">सूचना <small>हवी असल्यास</small></label>
+      <input type="text" id="m-note" autocomplete="off" maxlength="80" placeholder="उदा. फक्त रविवारी">
+    </section>
+  </div>
+
+  <p class="error" id="form-error" role="alert"></p>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-soft" id="step-back">मागे</button>
+    <button type="button" class="btn" id="step-next">पुढे</button>
+  </div>
+</dialog>
+
+<!-- Print, save or share -->
+<dialog id="send" aria-labelledby="send-title">
+  <h2 id="send-title">तक्ता छापा किंवा पाठवा</h2>
+  <button type="button" class="opt" id="do-share" hidden></button>
+  <button type="button" class="opt" id="do-save"></button>
+  <button type="button" class="opt" id="do-print"></button>
+  <button type="button" class="link" id="send-close">बंद करा</button>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'aushadh-takta-v1';
+  var INK = '#16233F';
+  var MUTED = '#55627A';
+  var FONT = '"Mukta","Noto Sans Devanagari","Nirmala UI",sans-serif';
+
+  var TIMES = [
+    { id: 'am',    label: 'सकाळी',     color: '#F7C843', on: '#16233F' },
+    { id: 'noon',  label: 'दुपारी',     color: '#6CC0EE', on: '#16233F' },
+    { id: 'eve',   label: 'संध्याकाळी', color: '#F39A5B', on: '#16233F' },
+    { id: 'night', label: 'रात्री',      color: '#2C3A80', on: '#FFFFFF' }
+  ];
+  var MEALS = [
+    { id: 'before', label: 'जेवणाआधी' },
+    { id: 'after',  label: 'जेवणानंतर' },
+    { id: 'empty',  label: 'उपाशीपोटी' },
+    { id: 'any',    label: 'कधीही' }
+  ];
+  var FORMS = [
+    { id: 'tablet',    label: 'गोळी' },
+    { id: 'capsule',   label: 'कॅप्सूल' },
+    { id: 'syrup',     label: 'पातळ औषध' },
+    { id: 'drops',     label: 'थेंब' },
+    { id: 'injection', label: 'इंजेक्शन' },
+    { id: 'ointment',  label: 'मलम' }
+  ];
+  var COLORS = [
+    { hex: '#FFFFFF', label: 'पांढरा' },
+    { hex: '#F6D048', label: 'पिवळा' },
+    { hex: '#F29BB7', label: 'गुलाबी' },
+    { hex: '#D8433B', label: 'लाल' },
+    { hex: '#F08A3C', label: 'केशरी' },
+    { hex: '#4A90D9', label: 'निळा' },
+    { hex: '#4CAF7A', label: 'हिरवा' },
+    { hex: '#9A6B4B', label: 'तपकिरी' }
+  ];
+  var DOSES = ['अर्धी गोळी', '१ गोळी', '२ गोळ्या', '१ चमचा', '२ चमचे', '२ थेंब'];
+  var FOOT = 'औषध किंवा त्याचे प्रमाण बदलण्याआधी डॉक्टरांना विचारा.';
+  var LAST_STEP = 2;
+
+  /* ---------- small helpers ---------- */
+  function $(s) { return document.querySelector(s); }
+  function el(tag, props) {
+    var n = document.createElement(tag), k, i, c;
+    if (props) {
+      for (k in props) {
+        if (k === 'class') n.className = props[k];
+        else if (k === 'text') n.textContent = props[k];
+        else if (k === 'html') n.innerHTML = props[k];          // only ever our own SVG strings
+        else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), props[k]);
+        else n.setAttribute(k, props[k]);
+      }
+    }
+    for (i = 2; i < arguments.length; i++) {
+      c = arguments[i];
+      if (c != null) n.append(c);
+    }
+    return n;
+  }
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function mealLabel(id) {
+    if (id === 'any') return '';
+    var m = byId(MEALS, id);
+    return m ? m.label : '';
+  }
+  function today() {
+    try {
+      return new Date().toLocaleDateString('mr-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return new Date().toLocaleDateString(); }
+  }
+
+  /* ---------- pictures (one source for screen, print and image export) ---------- */
+  function svgWrap(inner, size, vb) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size +
+      '" viewBox="0 0 ' + vb + ' ' + vb + '" aria-hidden="true">' + inner + '</svg>';
+  }
+  function uiIcon(name, size) {
+    var s = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+    var d = {
+      plus: 'M12 5v14M5 12h14',
+      close: 'M6 6l12 12M18 6L6 18',
+      pencil: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+      sound: 'M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6',
+      share: 'M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',
+      save: 'M12 4v11M8 11l4 4 4-4M5 20h14',
+      print: 'M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z'
+    }[name];
+    return svgWrap('<path d="' + d + '" ' + s + '/>', size || 24, 24);
+  }
+  function timeIcon(id, c, size) {
+    var s = 'fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round"';
+    var p = '';
+    if (id === 'am') {            // rising sun
+      p = '<path d="M18 44a14 14 0 0 1 28 0z" fill="' + c + '"/><g ' + s +
+          '><path d="M6 44h52M32 20v-8M15.5 27.5L10 22M48.5 27.5L54 22M14 54h36"/></g>';
+    } else if (id === 'noon') {   // full sun
+      p = '<circle cx="32" cy="32" r="11" fill="' + c + '"/><g ' + s +
+          '><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/></g>';
+    } else if (id === 'eve') {    // दिवा: lamp-lighting time
+      p = '<path d="M32 6c7 9 10 13 10 18a10 10 0 0 1-20 0c0-5 3-9 10-18z" fill="' + c + '"/>' +
+          '<path d="M8 40h48c0 10-10 17-24 17S8 50 8 40z" fill="' + c + '"/>';
+    } else {                      // moon and star
+      p = '<path d="M38 8a24 24 0 1 0 16 36a22 22 0 0 1-16-36z" fill="' + c + '"/>' +
+          '<path d="M50 12l1.8 4.2 4.2 1.8-4.2 1.8L50 24l-1.8-4.2-4.2-1.8 4.2-1.8z" fill="' + c + '"/>';
+    }
+    return svgWrap(p, size, 64);
+  }
+  function pillSvg(form, color, size) {
+    var st = 'stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    var p;
+    switch (form) {
+      case 'capsule':
+        p = '<g transform="rotate(-35 50 50)"><rect x="12" y="32" width="76" height="36" rx="18" fill="#fff" ' + st + '/>' +
+            '<path d="M50 32H30a18 18 0 0 0 0 36h20z" fill="' + color + '" ' + st + '/></g>';
+        break;
+      case 'syrup':
+        p = '<rect x="38" y="8" width="24" height="14" rx="3" fill="#fff" ' + st + '/>' +
+            '<path d="M40 22v8L28 40v44a6 6 0 0 0 6 6h32a6 6 0 0 0 6-6V40L60 30v-8z" fill="' + color + '" ' + st + '/>' +
+            '<rect x="36" y="50" width="28" height="22" rx="2" fill="#fff" ' + st + '/>';
+        break;
+      case 'drops':
+        p = '<path d="M50 10c16 22 26 36 26 50a26 26 0 0 1-52 0c0-14 10-28 26-50z" fill="' + color + '" ' + st + '/>' +
+            '<path d="M38 62a12 12 0 0 0 10 12" fill="none" ' + st + '/>';
+        break;
+      case 'injection':
+        p = '<g transform="rotate(45 50 50)"><path d="M40 6h20M50 6v18" fill="none" ' + st + '/>' +
+            '<rect x="38" y="24" width="24" height="46" rx="3" fill="' + color + '" ' + st + '/>' +
+            '<path d="M32 24h36M50 70v24M38 38h8M38 48h8M38 58h8" fill="none" ' + st + '/></g>';
+        break;
+      case 'ointment':
+        p = '<path d="M28 12h44l-8 60H36z" fill="' + color + '" ' + st + '/>' +
+            '<rect x="40" y="72" width="20" height="16" rx="3" fill="#fff" ' + st + '/>';
+        break;
+      default:
+        p = '<circle cx="50" cy="50" r="34" fill="' + color + '" ' + st + '/>' +
+            '<path d="M26 50h48" fill="none" ' + st + '/>';
+    }
+    return svgWrap(p, size, 100);
+  }
+  /* Fills a .pic element with the photo or the drawn picture. */
+  function fillPic(node, med, size) {
+    node.textContent = '';
+    if (med.photo) node.append(el('img', { src: med.photo, alt: '' }));
+    else node.innerHTML = pillSvg(med.form, med.color, size);
+  }
+  function picNode(med, size) {
+    var n = el('span', { class: 'pic' });
+    fillPic(n, med, size);
+    return n;
+  }
+
+  /* ---------- state ---------- */
+  function blank() {
+    return { id: null, name: '', photo: null, form: 'tablet', color: '#FFFFFF', times: [], dose: '', meal: 'any', note: '' };
+  }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function cleanMed(m) {
+    if (!m || typeof m !== 'object') return null;
+    var name = String(m.name || '').slice(0, 60).trim();
+    var times = Array.isArray(m.times) ? TIMES.map(function (t) { return t.id; }).filter(function (id) { return m.times.indexOf(id) > -1; }) : [];
+    if (!name || !times.length) return null;
+    return {
+      id: String(m.id || newId()),
+      name: name,
+      photo: (typeof m.photo === 'string' && m.photo.indexOf('data:image/') === 0) ? m.photo : null,
+      form: byId(FORMS, m.form) ? m.form : 'tablet',
+      color: COLORS.some(function (c) { return c.hex === m.color; }) ? m.color : '#FFFFFF',
+      times: times,
+      dose: String(m.dose || '').slice(0, 40).trim(),
+      meal: byId(MEALS, m.meal) ? m.meal : 'any',
+      note: String(m.note || '').slice(0, 80).trim()
+    };
+  }
+
+  var state = { person: '', meds: [] };
+  try {
+    var raw = window.localStorage.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      if (saved && Array.isArray(saved.meds)) {
+        state.person = String(saved.person || '').slice(0, 40);
+        state.meds = saved.meds.map(cleanMed).filter(Boolean);
+      }
+    }
+  } catch (e) { /* storage unavailable: work in memory */ }
+
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      say('ही माहिती फोनमध्ये साठवता आली नाही. तक्ता आत्ताच छापा किंवा चित्र साठवा.');
+      return false;
+    }
+  }
+
+  var statusTimer = null;
+  function say(msg) {
+    var s = $('#status');
+    s.textContent = msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { s.textContent = ''; }, 5000);
+  }
+
+  /* Two-tap confirm, so nothing depends on browser dialogs. */
+  function confirmTap(btn, askText, action) {
+    var normal = btn.textContent, timer = null, armed = false;
+    function reset() { clearTimeout(timer); armed = false; btn.textContent = normal; }
+    btn.addEventListener('click', function () {
+      if (armed) { reset(); action(); return; }
+      armed = true; btn.textContent = askText;
+      timer = setTimeout(reset, 4000);
+    });
+    return reset;
+  }
+
+  /* ---------- the add / change sheet ---------- */
+  var sheet = $('#sheet'), sendSheet = $('#send');
+  var nameIn = $('#m-name'), doseIn = $('#m-dose'), noteIn = $('#m-note'), personIn = $('#person');
+  var draft = blank(), step = 0, resetDelete = function () {};
+
+  function press(sel, attr, test) {
+    document.querySelectorAll(sel).forEach(function (b) {
+      b.setAttribute('aria-pressed', test(b.getAttribute(attr)) ? 'true' : 'false');
+    });
+  }
+  function syncSheet() {
+    press('[data-form]', 'data-form', function (v) { return v === draft.form; });
+    press('[data-color]', 'data-color', function (v) { return v === draft.color; });
+    press('[data-time]', 'data-time', function (v) { return draft.times.indexOf(v) > -1; });
+    press('[data-dose]', 'data-dose', function (v) { return v === draft.dose.trim(); });
+    press('[data-meal]', 'data-meal', function (v) { return v === draft.meal; });
+    fillPic($('#look-pic'), draft, 72);
+    document.querySelectorAll('[data-form]').forEach(function (b) {
+      fillPic(b.querySelector('.pic'), { photo: null, form: b.getAttribute('data-form'), color: draft.color }, 40);
+    });
+    $('#photo-remove').hidden = !draft.photo;
+    $('#shape-picker').hidden = !!draft.photo;
+    $('#photo-label').textContent = draft.photo ? 'फोटो बदला' : 'फोटो जोडा';
+  }
+  function showStep() {
+    document.querySelectorAll('.step').forEach(function (s) {
+      s.hidden = Number(s.getAttribute('data-step')) !== step;
+    });
+    document.querySelectorAll('#dots i').forEach(function (d, i) { d.classList.toggle('on', i <= step); });
+    $('#step-back').hidden = step === 0;
+    $('#step-next').textContent = step < LAST_STEP ? 'पुढे' : (draft.id ? 'बदल साठवा' : 'तक्त्यात जोडा');
+    $('#form-error').textContent = '';
+    $('#sheet-body').scrollTop = 0;
+  }
+  function openSheet(med) {
+    draft = med ? JSON.parse(JSON.stringify(med)) : blank();
+    step = 0;
+    nameIn.value = draft.name; doseIn.value = draft.dose; noteIn.value = draft.note;
+    $('#sheet-title').textContent = med ? 'औषधात बदल' : 'नवीन औषध';
+    $('#sheet-delete').hidden = !med;
+    resetDelete();
+    syncSheet(); showStep();
+    if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
+    if (!med) nameIn.focus(); else $('#step-next').focus();
+  }
+  function closeSheet() {
+    if (typeof sheet.close === 'function') sheet.close(); else sheet.removeAttribute('open');
+  }
+  function next() {
+    var err = $('#form-error');
+    draft.name = nameIn.value; draft.dose = doseIn.value; draft.note = noteIn.value;
+    if (step === 0 && !draft.name.trim()) { err.textContent = 'औषधाचे नाव लिहा.'; nameIn.focus(); return; }
+    if (step === 1 && !draft.times.length) { err.textContent = 'औषध कधी घ्यायचे ते निवडा.'; return; }
+    if (step < LAST_STEP) { step++; showStep(); return; }
+
+    var editing = !!draft.id;
+    if (!editing) draft.id = newId();
+    var med = cleanMed(draft);
+    if (editing) state.meds = state.meds.map(function (m) { return m.id === med.id ? med : m; });
+    else state.meds.push(med);
+    closeSheet();
+    render();
+    if (save()) say(editing ? 'बदल साठवले.' : 'औषध जोडले.');
+  }
+
+  function fileToThumb(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var S = 400, c = document.createElement('canvas'), x = c.getContext('2d');
+        var m = Math.min(img.naturalWidth, img.naturalHeight);
+        c.width = c.height = S;
+        x.fillStyle = '#fff'; x.fillRect(0, 0, S, S);
+        x.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, S, S);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  function buildSheet() {
+    $('#sheet-close').innerHTML = uiIcon('close', 22);
+    FORMS.forEach(function (f) {
+      $('#shapes').append(el('button', {
+        type: 'button', class: 'shape', 'data-form': f.id, 'aria-pressed': 'false',
+        onclick: function () { draft.form = f.id; syncSheet(); }
+      }, el('span', { class: 'pic' }), el('span', { text: f.label })));
+    });
+    COLORS.forEach(function (c) {
+      var b = el('button', {
+        type: 'button', class: 'swatch', 'data-color': c.hex, 'aria-label': c.label, 'aria-pressed': 'false',
+        onclick: function () { draft.color = c.hex; syncSheet(); }
+      });
+      b.style.setProperty('--sw', c.hex);
+      $('#swatches').append(b);
+    });
+    TIMES.forEach(function (t) {
+      var b = el('button', {
+        type: 'button', class: 'time', 'data-time': t.id, 'aria-pressed': 'false',
+        html: timeIcon(t.id, 'currentColor', 40),
+        onclick: function () {
+          var i = draft.times.indexOf(t.id);
+          if (i > -1) draft.times.splice(i, 1); else draft.times.push(t.id);
+          $('#form-error').textContent = '';
+          syncSheet();
+        }
+      });
+      b.append(el('span', { text: t.label }));
+      b.style.setProperty('--c', t.color);
+      b.style.setProperty('--on', t.on);
+      $('#times').append(b);
+    });
+    DOSES.forEach(function (d) {
+      $('#doses').append(el('button', {
+        type: 'button', class: 'chip', 'data-dose': d, 'aria-pressed': 'false',
+        onclick: function () { draft.dose = (draft.dose === d) ? '' : d; doseIn.value = draft.dose; syncSheet(); }
+      }, d));
+    });
+    MEALS.forEach(function (m) {
+      $('#meals').append(el('button', {
+        type: 'button', class: 'chip', 'data-meal': m.id, 'aria-pressed': 'false',
+        onclick: function () { draft.meal = m.id; syncSheet(); }
+      }, m.label));
+    });
+
+    nameIn.addEventListener('input', function () { draft.name = nameIn.value; $('#form-error').textContent = ''; });
+    nameIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') next(); });
+    noteIn.addEventListener('input', function () { draft.note = noteIn.value; });
+    doseIn.addEventListener('input', function () { draft.dose = doseIn.value; syncSheet(); });
+
+    $('#m-photo').addEventListener('change', function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      fileToThumb(file).then(function (url) { draft.photo = url; syncSheet(); })
+        .catch(function () { $('#form-error').textContent = 'हा फोटो उघडता आला नाही. दुसरा फोटो निवडा.'; });
+    });
+    $('#photo-remove').addEventListener('click', function () { draft.photo = null; syncSheet(); });
+    $('#step-next').addEventListener('click', next);
+    $('#step-back').addEventListener('click', function () { if (step > 0) { step--; showStep(); } });
+    $('#sheet-close').addEventListener('click', closeSheet);
+    resetDelete = confirmTap($('#sheet-delete'), 'नक्की काढायचे?', function () {
+      var id = draft.id;
+      state.meds = state.meds.filter(function (m) { return m.id !== id; });
+      closeSheet(); save(); render(); say('औषध काढून टाकले.');
+    });
+  }
+
+  /* ---------- home: the chart ---------- */
+  function render() {
+    var has = state.meds.length > 0;
+    $('#empty').hidden = has;
+    $('#chart-area').hidden = !has;
+    $('#bar').hidden = !has;
+    if (!has) return;
+
+    $('#who').classList.toggle('is-empty', !state.person.trim());
+    $('#who-date').textContent = 'तारीख: ' + today();
+    $('#chart-foot').textContent = FOOT;
+
+    var chart = $('#chart');
+    chart.textContent = '';
+    TIMES.forEach(function (t) {
+      var meds = state.meds.filter(function (m) { return m.times.indexOf(t.id) > -1; });
+      if (!meds.length) return;
+      var head = el('div', { class: 'band-head', html: timeIcon(t.id, t.on, 36) }, el('h3', { text: t.label }));
+      if (canSpeak()) {
+        var sp = el('button', {
+          type: 'button', class: 'speak', html: uiIcon('sound', 22),
+          'aria-label': t.label + ' घ्यायची औषधे ऐका',
+          onclick: function () { speak(t, meds); }
+        });
+        sp.append(el('span', { text: 'ऐका' }));
+        head.append(sp);
+      }
+      var rows = el('ul', { class: 'band-rows' });
+      meds.forEach(function (m) {
+        var txt = el('span', { class: 'txt' }, el('span', { class: 'm-name', text: m.name }));
+        var how = [m.dose, mealLabel(m.meal)].filter(Boolean).join(', ');
+        if (how) txt.append(el('span', { class: 'm-how', text: how }));
+        if (m.note) txt.append(el('span', { class: 'm-note', text: m.note }));
+        txt.querySelectorAll('span').forEach(function (s) { s.style.display = 'block'; });
+        rows.append(el('li', null, el('button', {
+          type: 'button', class: 'row', 'aria-label': m.name + ': बदला',
+          onclick: function () { openSheet(m); }
+        }, picNode(m, 54), txt, el('span', { class: 'edit', html: uiIcon('pencil', 22) }))));
+      });
+      var band = el('section', { class: 'band ' + t.id }, head, rows);
+      band.style.setProperty('--c', t.color);
+      band.style.setProperty('--on', t.on);
+      chart.append(band);
+    });
+  }
+
+  function loadSample() {
+    state.person = 'आजी';
+    personIn.value = state.person;
+    state.meds = [
+      { id: newId(), name: 'बीपीची गोळी', photo: null, form: 'tablet', color: '#FFFFFF', times: ['am'], dose: '१ गोळी', meal: 'after', note: '' },
+      { id: newId(), name: 'शुगरची गोळी', photo: null, form: 'tablet', color: '#F6D048', times: ['am', 'night'], dose: '१ गोळी', meal: 'before', note: '' },
+      { id: newId(), name: 'खोकल्याचे औषध', photo: null, form: 'syrup', color: '#9A6B4B', times: ['night'], dose: '२ चमचे', meal: 'after', note: 'खोकला थांबेपर्यंत' }
+    ];
+    save(); render();
+    say('हा नमुना आहे. औषधावर टॅप करून बदला.');
+  }
+
+  /* ---------- read aloud ---------- */
+  function canSpeak() { return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; }
+  function pickVoice() {
+    var voices = window.speechSynthesis.getVoices() || [], hi = null, i, l;
+    for (i = 0; i < voices.length; i++) {
+      l = (voices[i].lang || '').toLowerCase();
+      if (l.indexOf('mr') === 0) return voices[i];
+      if (!hi && l.indexOf('hi') === 0) hi = voices[i];
+    }
+    return hi; // a Hindi voice reads Devanagari acceptably when no Marathi voice is installed
+  }
+  function speak(t, meds) {
+    var parts = [t.label];
+    meds.forEach(function (m) {
+      parts.push([m.name, m.dose, mealLabel(m.meal), m.note].filter(Boolean).join(', '));
+    });
+    var u = new SpeechSynthesisUtterance(parts.join('. '));
+    var v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'mr-IN'; }
+    u.rate = 0.85;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ---------- image export (drawn by hand, no libraries) ---------- */
+  function loadImg(src) {
+    return new Promise(function (resolve) {
+      var i = new Image();
+      i.onload = function () { resolve(i); };
+      i.onerror = function () { resolve(null); };
+      i.src = src;
+    });
+  }
+  function svgUrl(s) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); }
+  function rr(x, px, py, w, h, r) {
+    x.beginPath();
+    x.moveTo(px + r, py);
+    x.arcTo(px + w, py, px + w, py + h, r);
+    x.arcTo(px + w, py + h, px, py + h, r);
+    x.arcTo(px, py + h, px, py, r);
+    x.arcTo(px, py, px + w, py, r);
+    x.closePath();
+  }
+  function graphemes(word) {
+    if (window.Intl && Intl.Segmenter) {
+      return Array.from(new Intl.Segmenter('mr', { granularity: 'grapheme' }).segment(word), function (s) { return s.segment; });
+    }
+    return [word];
+  }
+  function wrap(x, text, maxW) {
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], line = '';
+    words.forEach(function (w) {
+      var tryLine = line ? line + ' ' + w : w;
+      if (x.measureText(tryLine).width <= maxW) { line = tryLine; return; }
+      if (line) { lines.push(line); line = ''; }
+      if (x.measureText(w).width <= maxW) { line = w; return; }
+      graphemes(w).forEach(function (g) {              // a single very long word
+        if (x.measureText(line + g).width > maxW && line) { lines.push(line); line = ''; }
+        line += g;
+      });
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function buildCanvas() {
+    var W = 1080, PAD = 48, INNER = W - PAD * 2, HEAD = 104, PIC = 150, RP = 24, GAP = 24;
+    var TEXTW = INNER - RP * 3 - PIC;
+    function f(weight, size) { return weight + ' ' + size + 'px ' + FONT; }
+
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+    return ready.then(function () {
+      var meas = document.createElement('canvas').getContext('2d');
+      function block(text, font, lh, color, out) {
+        meas.font = font;
+        wrap(meas, text, TEXTW).forEach(function (s) { out.push({ s: s, font: font, lh: lh, color: color }); });
+      }
+
+      var bands = [], jobs = [];
+      TIMES.forEach(function (t) {
+        var meds = state.meds.filter(function (m) { return m.times.indexOf(t.id) > -1; });
+        if (!meds.length) return;
+        var band = { t: t, rows: [], icon: null, h: HEAD };
+        jobs.push(loadImg(svgUrl(timeIcon(t.id, t.on, 72))).then(function (i) { band.icon = i; }));
+        meds.forEach(function (m) {
+          var lines = [];
+          block(m.name, f(700, 46), 58, INK, lines);
+          if (m.dose) block(m.dose, f(600, 40), 52, INK, lines);
+          if (mealLabel(m.meal)) block(mealLabel(m.meal), f(400, 38), 50, INK, lines);
+          if (m.note) block(m.note, f(400, 34), 46, MUTED, lines);
+          var th = lines.reduce(function (a, l) { return a + l.lh; }, 0);
+          var row = { lines: lines, th: th, h: Math.max(PIC, th) + RP * 2, img: null, photo: !!m.photo };
+          jobs.push(loadImg(m.photo || svgUrl(pillSvg(m.form, m.color, PIC))).then(function (i) { row.img = i; }));
+          band.rows.push(row);
+          band.h += row.h;
+        });
+        bands.push(band);
+      });
+
+      var who = state.person.trim();
+      meas.font = f(700, 44);
+      var whoLines = who ? wrap(meas, 'नाव: ' + who, INNER) : [];
+      meas.font = f(400, 30);
+      var footLines = wrap(meas, FOOT, INNER);
+      var headH = 92 + whoLines.length * 58 + 46 + 8;
+      var H = PAD + headH + bands.reduce(function (a, b) { return a + b.h + GAP; }, 0) + footLines.length * 42 + PAD;
+
+      return Promise.all(jobs).then(function () {
+        var c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        var x = c.getContext('2d');
+        x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+        x.textBaseline = 'middle';
+
+        var y = PAD;
+        x.fillStyle = INK; x.font = f(800, 72); x.fillText('औषधांचा तक्ता', PAD, y + 46); y += 92;
+        x.font = f(700, 44);
+        whoLines.forEach(function (s) { x.fillText(s, PAD, y + 29); y += 58; });
+        x.fillStyle = MUTED; x.font = f(400, 32); x.fillText('तारीख: ' + today(), PAD, y + 23); y += 46 + 8;
+
+        bands.forEach(function (b) {
+          x.save();
+          rr(x, PAD, y, INNER, b.h, 26); x.clip();
+          x.fillStyle = '#FFFFFF'; x.fillRect(PAD, y, INNER, b.h);
+          x.fillStyle = b.t.color; x.fillRect(PAD, y, INNER, HEAD);
+          x.restore();
+
+          if (b.icon) x.drawImage(b.icon, PAD + RP, y + (HEAD - 72) / 2, 72, 72);
+          x.fillStyle = b.t.on; x.font = f(800, 56);
+          x.fillText(b.t.label, PAD + RP + 72 + 18, y + HEAD / 2 + 2);
+
+          var ry = y + HEAD;
+          b.rows.forEach(function (r, i) {
+            if (i > 0) {
+              x.save(); x.lineWidth = 2; x.strokeStyle = '#D5DDE4';
+              x.beginPath(); x.moveTo(PAD + RP, ry); x.lineTo(PAD + INNER - RP, ry); x.stroke(); x.restore();
+            }
+            var py = ry + (r.h - PIC) / 2;
+            if (r.img) {
+              x.save();
+              if (r.photo) { rr(x, PAD + RP, py, PIC, PIC, 26); x.clip(); }
+              x.drawImage(r.img, PAD + RP, py, PIC, PIC);
+              x.restore();
+            }
+            var ty = ry + (r.h - r.th) / 2;
+            r.lines.forEach(function (l) {
+              x.fillStyle = l.color; x.font = l.font;
+              x.fillText(l.s, PAD + RP * 2 + PIC, ty + l.lh / 2);
+              ty += l.lh;
+            });
+            ry += r.h;
+          });
+
+          x.lineWidth = 3; x.strokeStyle = INK;     // outline keeps bands readable in black-and-white print
+          rr(x, PAD, y, INNER, b.h, 26); x.stroke();
+          y += b.h + GAP;
+        });
+
+        x.fillStyle = MUTED; x.font = f(400, 30);
+        footLines.forEach(function (s) { x.fillText(s, PAD, y + 21); y += 42; });
+        return c;
+      });
+    });
+  }
+  function chartBlob() {
+    return buildCanvas().then(function (c) {
+      return new Promise(function (resolve, reject) {
+        c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('blob')); }, 'image/png');
+      });
+    });
+  }
+  var FILE_NAME = 'aushadhancha-takta.png';
+
+  /* ---------- print, save, share ---------- */
+  function closeSend() {
+    if (typeof sendSheet.close === 'function') sendSheet.close(); else sendSheet.removeAttribute('open');
+  }
+  function optButton(id, icon, label) {
+    var b = $(id);
+    b.innerHTML = uiIcon(icon, 28);
+    b.append(el('span', { text: label }));
+    return b;
+  }
+  function wireHome() {
+    var add = $('#bar-add');
+    add.innerHTML = uiIcon('plus', 22);
+    add.append(el('span', { text: 'औषध जोडा' }));
+    add.addEventListener('click', function () { openSheet(null); });
+    $('#first-add').addEventListener('click', function () { openSheet(null); });
+    $('#see-sample').addEventListener('click', loadSample);
+
+    TIMES.forEach(function (t) {
+      var s = el('span', { html: timeIcon(t.id, t.on, 34) });
+      s.style.setProperty('--c', t.color);
+      $('#empty-tiles').append(s);
+    });
+
+    personIn.value = state.person;
+    personIn.addEventListener('input', function () {
+      state.person = personIn.value.slice(0, 40);
+      $('#who').classList.toggle('is-empty', !state.person.trim());
+      save();
+    });
+
+    $('#bar-send').addEventListener('click', function () {
+      if (typeof sendSheet.showModal === 'function') sendSheet.showModal(); else sendSheet.setAttribute('open', '');
+    });
+    $('#send-close').addEventListener('click', closeSend);
+    sendSheet.addEventListener('click', function (ev) { if (ev.target === sendSheet) closeSend(); });
+
+    optButton('#do-print', 'print', 'कागदावर छापा').addEventListener('click', function () {
+      closeSend();
+      setTimeout(function () { window.print(); }, 80);
+    });
+    optButton('#do-save', 'save', 'चित्र फोनमध्ये साठवा').addEventListener('click', function () {
+      closeSend();
+      chartBlob().then(function (blob) {
+        var a = el('a', { href: URL.createObjectURL(blob), download: FILE_NAME });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        say('चित्र साठवले.');
+      }).catch(function () { say('चित्र बनवता आले नाही. पुन्हा प्रयत्न करा.'); });
+    });
+
+    var shareBtn = optButton('#do-share', 'share', 'WhatsApp किंवा इतर ॲपवर पाठवा');
+    var canShareFiles = false;
+    try {
+      canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [new File([''], FILE_NAME, { type: 'image/png' })] }));
+    } catch (e) { canShareFiles = false; }
+    shareBtn.hidden = !canShareFiles;
+    shareBtn.addEventListener('click', function () {
+      closeSend();
+      chartBlob().then(function (blob) {
+        return navigator.share({ files: [new File([blob], FILE_NAME, { type: 'image/png' })], title: 'औषधांचा तक्ता' });
+      }).catch(function (e) {
+        if (e && e.name === 'AbortError') return;      // person closed the share sheet
+        say('पाठवता आले नाही. चित्र साठवा आणि मग पाठवा.');
+      });
+    });
+
+    confirmTap($('#do-clear'), 'नक्की सगळे पुसायचे?', function () {
+      state = { person: '', meds: [] };
+      personIn.value = '';
+      save(); render();
+      say('सगळे पुसले.');
+    });
+  }
+
+  /* ---------- start ---------- */
+  buildSheet();
+  wireHome();
+  render();
+})();
+</script>
+</body>
+</html>
